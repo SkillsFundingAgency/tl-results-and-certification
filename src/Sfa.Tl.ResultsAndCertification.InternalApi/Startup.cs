@@ -41,6 +41,7 @@ using Sfa.Tl.ResultsAndCertification.Models.IndustryPlacement.BulkProcess;
 using Sfa.Tl.ResultsAndCertification.Models.PostResultsService.BulkProcess;
 using Sfa.Tl.ResultsAndCertification.Models.Registration.BulkProcess;
 using Sfa.Tl.ResultsAndCertification.Models.Result.BulkProcess;
+using System.Configuration;
 using System.Linq;
 using System.Reflection;
 
@@ -129,7 +130,9 @@ namespace Sfa.Tl.ResultsAndCertification.InternalApi
             services.AddDbContext<ResultsAndCertificationDbContext>(options =>
                 options.UseSqlServer(ResultsAndCertificationConfiguration.SqlConnectionString,
                     builder => builder.UseNetTopologySuite()
-                                      .EnableRetryOnFailure()), ServiceLifetime.Transient);
+                                      .EnableRetryOnFailure()
+                                      .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery))
+                                      , ServiceLifetime.Transient);
 
             services.AddSingleton(ResultsAndCertificationConfiguration);
             services.AddAutoMapper(cfg => cfg.LicenseKey = ResultsAndCertificationConfiguration.AutoMapperLicenseKey, typeof(Startup).Assembly.GetReferencedAssemblies().Where(a => a.FullName.Contains("Sfa.Tl.ResultsAndCertification.Application")).Select(Assembly.Load).ToArray());

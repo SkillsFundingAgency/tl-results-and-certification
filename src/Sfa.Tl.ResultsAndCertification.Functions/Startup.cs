@@ -49,9 +49,11 @@ namespace Sfa.Tl.ResultsAndCertification.Functions
         {
             //Inject DbContext
             services.AddDbContext<ResultsAndCertificationDbContext>(options =>
-                options.UseSqlServer(_configuration.SqlConnectionString,
+                options.UseSqlServer (_configuration.SqlConnectionString,
                     builder => builder.UseNetTopologySuite()
-                                      .EnableRetryOnFailure()), ServiceLifetime.Transient);
+                                      .EnableRetryOnFailure()
+                                      .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)), 
+                                      ServiceLifetime.Transient);
 
             services.AddSingleton(_configuration);
             Assembly[] assemblies = new Assembly[] { typeof(Startup).Assembly, typeof(Startup).Assembly.GetReferencedAssemblies().Where(a => a.FullName.Contains("Sfa.Tl.ResultsAndCertification.Application")).Select(Assembly.Load).FirstOrDefault() };
