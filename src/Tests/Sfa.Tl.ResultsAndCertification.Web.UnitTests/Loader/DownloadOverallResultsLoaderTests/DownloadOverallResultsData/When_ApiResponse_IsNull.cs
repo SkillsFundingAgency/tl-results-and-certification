@@ -11,7 +11,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Loader.DownloadOverallRes
         public override void Given()
         {
             DataExportResponse apiResponse = null;
-            InternalApiClient.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy)
+            InternalApiClient.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy, 2022)
                 .Returns(apiResponse);
         }
 
@@ -19,7 +19,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Loader.DownloadOverallRes
         [Fact]
         public void Then_Expected_Methods_Called()
         {
-            InternalApiClient.Received(1).DownloadOverallResultsDataAsync(providerUkprn, RequestedBy);
+            InternalApiClient.Received(1).DownloadOverallResultsDataAsync(providerUkprn, RequestedBy, 2022);
             BlobStorageService.DidNotReceive().DownloadFileAsync(Arg.Any<BlobStorageData>());
         }
 

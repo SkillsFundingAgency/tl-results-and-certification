@@ -249,5 +249,45 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Content.DownloadOverallResults {
                 return ResourceManager.GetString("Para_You_Can_Download_Your_Active_Learners", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to When are results available?.
+        /// </summary>
+        public static string Heading_When_Are_Results_Available {
+            get {
+                return ResourceManager.GetString("Heading_When_Are_Results_Available", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to What happens if there is a change after results day?.
+        /// </summary>
+        public static string Heading_Changes_After_Results_Day {
+            get {
+                return ResourceManager.GetString("Heading_Changes_After_Results_Day", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Where can I access results for earlier cohorts?.
+        /// </summary>
+        public static string Heading_Earlier_Cohorts {
+            get {
+                return ResourceManager.GetString("Heading_Earlier_Cohorts", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Downloads for learners within the previous two cohorts, who may be continuing study, can be found .
+        /// </summary>
+        public static string Para_Earlier_Cohorts {
+            get {
+                return ResourceManager.GetString("Para_Earlier_Cohorts", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to here.
+        /// </summary>
+        public static string Link_Here {
+            get {
+                return ResourceManager.GetString("Link_Here", resourceCulture);
+            }
+        }
     }
 }

@@ -22,7 +22,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Loader.DownloadOverallRes
             
             _fileGuid = Guid.NewGuid();
             var apiResponse = new DataExportResponse { FileSize = 100, IsDataFound = true, ComponentType = ComponentType.NotSpecified, BlobUniqueReference = _fileGuid };
-            InternalApiClient.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy)
+            InternalApiClient.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy, 2022)
                 .Returns(apiResponse);
 
             BlobStorageService.DownloadFileAsync(Arg.Is<BlobStorageData>(x =>
@@ -36,7 +36,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Loader.DownloadOverallRes
         [Fact]
         public void Then_Expected_Methods_Called()
         {
-            InternalApiClient.Received(1).DownloadOverallResultsDataAsync(providerUkprn, RequestedBy);
+            InternalApiClient.Received(1).DownloadOverallResultsDataAsync(providerUkprn, RequestedBy, 2022);
 
             BlobStorageService.Received(1).DownloadFileAsync(Arg.Is<BlobStorageData>(x =>
                                                              x.ContainerName == DocumentType.OverallResults.ToString() &&

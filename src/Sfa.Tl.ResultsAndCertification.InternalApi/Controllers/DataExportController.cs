@@ -34,10 +34,24 @@ namespace Sfa.Tl.ResultsAndCertification.InternalApi.Controllers
         }
 
         [HttpGet]
+        [Route("DownloadOverallResultsData/{providerUkprn}/{requestedBy}/{startYear:int}")]
+        public async Task<DataExportResponse> DownloadOverallResultsDataAsync(long providerUkprn, string requestedBy, int startYear)
+        {
+            return await _dataExportLoader.DownloadOverallResultsDataAsync(providerUkprn, requestedBy, startYear);
+        }
+
+        [HttpGet]
         [Route("DownloadOverallResultSlipsData/{providerUkprn}/{requestedBy}")]
         public async Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy)
         {
             return await _dataExportLoader.DownloadOverallResultSlipsDataAsync(providerUkprn, requestedBy);
+        }
+
+        [HttpGet]
+        [Route("DownloadOverallResultSlipsData/{providerUkprn}/{requestedBy}/{startYear:int}")]
+        public async Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy, int startYear)
+        {
+            return await _dataExportLoader.DownloadOverallResultSlipsDataAsync(providerUkprn, requestedBy, startYear);
         }
 
 

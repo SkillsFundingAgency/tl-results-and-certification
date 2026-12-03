@@ -2553,4 +2553,25 @@
         </EmbeddedResource>
     </ItemGroup>
 
+
+  <ItemGroup>
+    <Compile Update="Content\DownloadOverallResults\DownloadHistoricOverallResults.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>DownloadHistoricOverallResults.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Content\DownloadOverallResults\DownloadHistoricOverallResults.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>DownloadHistoricOverallResults.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Content\DownloadOverallResults\DownloadOverallResultsFor.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>DownloadOverallResultsFor.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Content\DownloadOverallResults\DownloadOverallResultsFor.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>DownloadOverallResultsFor.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>
