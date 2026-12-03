@@ -9,7 +9,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Controllers.DownloadOvera
 
         public async override Task When()
         {
-            Result = Controller.DownloadOverallResults();
+            Result = await Controller.DownloadOverallResults();
             await Task.CompletedTask;
         }
     }

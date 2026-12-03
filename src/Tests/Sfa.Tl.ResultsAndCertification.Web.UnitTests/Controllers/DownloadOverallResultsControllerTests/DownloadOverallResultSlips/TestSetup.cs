@@ -12,7 +12,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Controllers.DownloadOvera
 
         public async override Task When()
         {
-            Result = await Controller.DownloadOverallResultSlipsFileAsync();
+            Result = await Controller.DownloadOverallResultSlipsFileAsync(2024);
         }
     }
 }

@@ -127,10 +127,10 @@
     <value>T-Level-overall-results.csv</value>
   </data>
   <data name="Download_Link_Results_CSV_Data" xml:space="preserve">
-    <value>Download results ({0})</value>
+    <value>Download results ({0}) for {1} learners</value>
   </data>
   <data name="Download_Link_Result_Slips_PDF_Data" xml:space="preserve">
-    <value>Download learner results slips ({0})</value>
+    <value>Download result slips ({0}) for {1} learners</value>
   </data>
   <data name="Download_ResultSlips_Filename" xml:space="preserve">
     <value>T-Level-overall-result-slips.pdf</value>
@@ -163,7 +163,7 @@
     <value>The results will be available the day before each results day. You must not share these results until results day.</value>
   </data>
   <data name="Para_Download_Results_As_CSV_File" xml:space="preserve">
-    <value>Download results as a CSV file for active learners who have reached the end of the second year of their T Level.</value>
+    <value>Use the links below to download results as a CSV file or PDF result slips for active learners who have reached the end of the second year of their T Level.</value>
   </data>
   <data name="Para_Download_Results_Slips_As_PDF_File" xml:space="preserve">
     <value>Download learner results slips as a PDF.</value>
@@ -175,9 +175,24 @@
     <value>Results slips are also available to download for each individual learner in the </value>
   </data>
   <data name="Para_Results_Updated_After_Results_Day_If" xml:space="preserve">
-    <value>The results will be updated after results day if:</value>
+    <value>Results may change after results day where:</value>
   </data>
   <data name="Para_You_Can_Download_Your_Active_Learners" xml:space="preserve">
     <value>You can download results or learner results slips for your active learners who have finished the second year of their T Level.</value>
+  </data>
+  <data name="Heading_When_Are_Results_Available" xml:space="preserve">
+    <value>When are results available?</value>
+  </data>
+  <data name="Heading_Changes_After_Results_Day" xml:space="preserve">
+    <value>What happens if there is a change after results day?</value>
+  </data>
+  <data name="Heading_Earlier_Cohorts" xml:space="preserve">
+    <value>Where can I access results for earlier cohorts?</value>
+  </data>
+  <data name="Para_Earlier_Cohorts" xml:space="preserve">
+    <value>Downloads for learners within the previous two cohorts, who may be continuing study, can be found </value>
+  </data>
+  <data name="Link_Here" xml:space="preserve">
+    <value>here</value>
   </data>
 </root>

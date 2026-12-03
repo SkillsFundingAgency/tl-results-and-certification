@@ -42,7 +42,9 @@ namespace Sfa.Tl.ResultsAndCertification.Data.Repositories
                              x.TqRegistrationPathway.AcademicYear == resultCalculationYear &&
                              x.IsOptedin && !x.EndDate.HasValue &&
                              today >= x.PublishDate)
-                .OrderBy(x => x.TqRegistrationPathway.TqRegistrationProfile.Lastname);
+                .OrderBy(x => x.TqRegistrationPathway.TqRegistrationProfile.Lastname)
+                .ThenBy(x => x.TqRegistrationPathway.TqRegistrationProfile.Firstname)
+                .ThenBy(x => x.TqRegistrationPathway.TqRegistrationProfile.UniqueLearnerNumber);
 
             return await results.ToListAsync();
         }

@@ -9,7 +9,9 @@ namespace Sfa.Tl.ResultsAndCertification.InternalApi.Interfaces
     {
         Task<IList<DataExportResponse>> GetDataExportAsync(long aoUkprn, DataExportType requestType, string requestedBy);
         Task<DataExportResponse> DownloadOverallResultsDataAsync(long providerUkprn, string requestedBy);
+        Task<DataExportResponse> DownloadOverallResultsDataAsync(long providerUkprn, string requestedBy, int startYear);
         Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy);
+        Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy, int startYear);
         Task<IList<DataExportResponse>> DownloadRommExportAsync(long aoUkprn, string requestedBy);
     }
 }

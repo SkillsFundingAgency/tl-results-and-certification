@@ -536,5 +536,21 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Content.ViewComponents {
                 return ResourceManager.GetString("Upload_Withdrawls_File", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Historic results.
+        /// </summary>
+        public static string Historic_Results {
+            get {
+                return ResourceManager.GetString("Historic_Results", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Download results for {0}.
+        /// </summary>
+        public static string Download_Results_For {
+            get {
+                return ResourceManager.GetString("Download_Results_For", resourceCulture);
+            }
+        }
     }
 }
