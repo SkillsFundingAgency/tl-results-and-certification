@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Sfa.Tl.ResultsAndCertification.Domain.Models;
 using System.Linq;
 using Xunit;
+using System.Threading.Tasks;
 
 namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProviderServiceTests.UpdateProviderTests
 {
@@ -24,7 +25,7 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProvider
         }
 
         [Fact]
-        public async void Then_Should_Return_Successful_Response()
+        public async Task Then_Should_Return_Successful_Response()
         {
             Result.IsRequestValid.Should().BeTrue();
             Result.DuplicatedUkprnFound.Should().BeFalse();
@@ -32,7 +33,7 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProvider
             Result.Success.Should().BeTrue();
 
             TlProvider providerDb = ProvidersDb.First();
-            TlProvider provider = await DbContext.TlProvider.SingleAsync(p => p.Id == Request.ProviderId);
+            TlProvider provider = await DbContext.TlProvider.SingleAsync(p => p.Id == Request.ProviderId, TestContext.Current.CancellationToken);
 
             provider.Id.Should().Be(providerDb.Id);
             provider.UkPrn.Should().Be(Request.UkPrn);
