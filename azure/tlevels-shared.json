@@ -28,7 +28,8 @@
             "allowedValues": [
                 "Standard",
                 "Premium",
-                "PremiumV2"
+                "PremiumV2", 
+                "PremiumV3"
             ]
         },
         "appServicePlanSize": {
@@ -85,7 +86,7 @@
         }
     },
     "variables": {
-        "deploymentUrlBase": "https://raw.githubusercontent.com/SkillsFundingAgency/tl-platform-building-blocks/master/ArmTemplates/",
+        "deploymentUrlBase": "https://raw.githubusercontent.com/SkillsFundingAgency/tl-platform-building-blocks/feature/tld-777-add-support-ASP-Premiumv3/ArmTemplates/",
         "resourceNamePrefix": "[toLower(parameters('environmentNameAbbreviation'))]",
         "sqlServerName": "[concat(variables('resourceNamePrefix'), '-shared-sql')]",
         "sqlServerReplicaName": "[concat(variables('resourceNamePrefix'), '-shared-sql-replica')]",
