@@ -29,7 +29,7 @@
                 "Standard",
                 "Premium",
                 "PremiumV2", 
-                "Premiumv3"
+                "PremiumV3"
             ]
         },
         "appServicePlanSize": {
