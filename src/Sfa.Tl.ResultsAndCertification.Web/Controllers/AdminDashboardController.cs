@@ -1310,7 +1310,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Controllers
         {
             var viewModel = await _loader.GetAdminLearnerRecordAsync<AdminRequestReplacementDocumentViewModel>(registrationPathwayId);
 
-            if (viewModel == null || !viewModel.IsCertificateRerequestEligible)
+            if (viewModel == null)
                 return RedirectToRoute(RouteConstants.PageNotFound);
 
             return View(viewModel);
