@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Sfa.Tl.ResultsAndCertification.Domain.Models;
 using System.Linq;
 using Xunit;
+using System.Threading.Tasks;
 
 namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProviderServiceTests.AddProviderTests
 {
@@ -24,7 +25,7 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProvider
         }
 
         [Fact]
-        public async void Then_Should_Return_Successful_Response()
+        public async Task Then_Should_Return_Successful_Response()
         {
             Result.ProviderId.Should().Be(ProvidersDb.Max(p => p.Id) + 1);
             Result.IsRequestValid.Should().BeTrue();
@@ -32,7 +33,7 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.AdminProvider
             Result.DuplicatedNameFound.Should().BeFalse();
             Result.Success.Should().BeTrue();
 
-            TlProvider provider = await DbContext.TlProvider.SingleAsync(p => p.UkPrn == Ukprn);
+            TlProvider provider = await DbContext.TlProvider.SingleAsync(p => p.UkPrn == Ukprn, TestContext.Current.CancellationToken);
 
             provider.UkPrn.Should().Be(Ukprn);
             provider.Name.Should().Be(Request.Name);
