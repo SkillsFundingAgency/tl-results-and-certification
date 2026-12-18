@@ -518,7 +518,7 @@ namespace Sfa.Tl.ResultsAndCertification.Application.Services
             var printCertificate = await printCertificateRepo
                 .GetFirstOrDefaultAsync(p => p.Id == request.PrintCertificateId
                                         && p.Uln == request.Uln
-                                        && p.PrintBatchItem.TlProviderAddress.TlProvider.UkPrn == request.ProviderUkprn,
+                                        && p.TqRegistrationPathway.TqProvider.TlProvider.UkPrn == request.ProviderUkprn,
                                         navigationPropertyPath: new Expression<Func<PrintCertificate, object>>[]
                                         {
                                             p => p.PrintBatchItem

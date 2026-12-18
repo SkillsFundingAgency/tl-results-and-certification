@@ -7,6 +7,7 @@ using Sfa.Tl.ResultsAndCertification.Common.Enum;
 using Sfa.Tl.ResultsAndCertification.Data.Repositories;
 using Sfa.Tl.ResultsAndCertification.Domain.Models;
 using Sfa.Tl.ResultsAndCertification.Models.Contracts.TrainingProvider;
+using Sfa.Tl.ResultsAndCertification.Tests.Common.DataProvider;
 using Sfa.Tl.ResultsAndCertification.Tests.Common.Enum;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,6 +44,12 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.TrainingProvi
 
             foreach (var profile in _profiles)
                 _printCertificates.Add(SeedPrintCertificate(profile.TqRegistrationPathways.FirstOrDefault(), TlProviderAddresses.FirstOrDefault(a => a.TlProviderId == profile.TqRegistrationPathways.FirstOrDefault().TqProvider.TlProviderId)));
+
+            // Learner whose certificate was printed for the original provider but is now registered under a different provider
+            var newTlProvider = TlProviders.First(p => p.UkPrn == 10000721);
+            var newTqProvider = ProviderDataProvider.CreateTqProvider(DbContext, TqAwardingOrganisation, newTlProvider);
+            var movedProfile = SeedRegistrationData(1111111114, RegistrationPathwayStatus.Active, newTqProvider);
+            _printCertificates.Add(SeedPrintCertificate(movedProfile.TqRegistrationPathways.FirstOrDefault(), TlProviderAddresses.First(a => a.TlProviderId == TqProvider.TlProviderId)));
 
             DbContext.SaveChanges();
 
@@ -127,7 +134,9 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.TrainingProvi
                     new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111111, ProviderAddressId = 1, PrintCertificateId = 1, PerformedBy = "System" }, true }, // Valid
                     new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111112, ProviderAddressId = 1, PrintCertificateId = 1, PerformedBy = "System" }, false }, // Invalid PrintCertificateId 
                     new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111112, ProviderAddressId = 1, PrintCertificateId = 2, PerformedBy = "System" }, true }, // Valid
-                    new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111113, ProviderAddressId = 1, PrintCertificateId = 3, PerformedBy = "System" }, false } // Withdrawn Invalid
+                    new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111113, ProviderAddressId = 1, PrintCertificateId = 3, PerformedBy = "System" }, false }, // Withdrawn Invalid
+                    new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000721, Uln = 1111111114, ProviderAddressId = 1, PrintCertificateId = 4, PerformedBy = "System" }, true }, // Provider changed, current provider
+                    new object[] { new ReplacementPrintRequest { ProviderUkprn = 10000536, Uln = 1111111114, ProviderAddressId = 1, PrintCertificateId = 4, PerformedBy = "System" }, false } // Provider changed, previous provider
                 };
             }
         }
