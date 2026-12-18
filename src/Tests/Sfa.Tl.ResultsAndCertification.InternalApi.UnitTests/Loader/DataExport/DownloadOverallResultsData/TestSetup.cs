@@ -32,7 +32,7 @@ namespace Sfa.Tl.ResultsAndCertification.InternalApi.UnitTests.Loader.DataExport
         public async override Task When()
         {
             _loader = new DataExportLoader(DataExportRepository, BlobService, OverallResultCalculationService, ResultSlipsGeneratorService);
-            Response = await _loader.DownloadOverallResultsDataAsync(ProviderUkprn, RequestedBy);
+            Response = await _loader.DownloadOverallResultsDataAsync(ProviderUkprn, RequestedBy, 2022);
         }
     }
 }

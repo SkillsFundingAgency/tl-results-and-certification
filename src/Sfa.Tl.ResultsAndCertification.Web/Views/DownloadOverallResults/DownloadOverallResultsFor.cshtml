@@ -1,0 +1,19 @@
+@using Sfa.Tl.ResultsAndCertification.Web.Content.DownloadOverallResults
+@model Sfa.Tl.ResultsAndCertification.Web.ViewModel.DownloadResults.DownloadOverallResultsForViewModel
+
+@{
+    ViewData["Title"] = string.Format(DownloadOverallResultsFor.Page_Title, Model.DisplayStartYear);
+}
+
+@section NavigationBar {
+    <vc:breadcrumb model=@Model.Breadcrumb></vc:breadcrumb>
+}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">@string.Format(DownloadOverallResultsFor.Heading_Download_Learner_Results_For, Model.DisplayStartYear)</h1>
+        <p class="govuk-body">@DownloadOverallResultsFor.Para_Download_Results</p>
+    </div>
+</div>
+
+<partial name="_DownloadOverallResultsLinks" model="Model.DownloadLinks" />

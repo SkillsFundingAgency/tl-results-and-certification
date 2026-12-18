@@ -276,4 +276,10 @@
   <data name="Assessment_Series_Dates" xml:space="preserve">
     <value>Assessment Series Dates</value>
   </data>
+  <data name="Historic_Results" xml:space="preserve">
+    <value>Historic results</value>
+  </data>
+  <data name="Download_Results_For" xml:space="preserve">
+    <value>Download results for {0}</value>
+  </data>
 </root>

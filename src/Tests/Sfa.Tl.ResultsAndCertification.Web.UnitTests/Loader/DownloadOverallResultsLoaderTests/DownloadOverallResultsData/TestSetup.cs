@@ -38,7 +38,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Loader.DownloadOverallRes
 
         public async override Task When()
         {
-            ActualResult = await Loader.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy);
+            ActualResult = await Loader.DownloadOverallResultsDataAsync(providerUkprn, RequestedBy, 2022);
         }
     }
 }

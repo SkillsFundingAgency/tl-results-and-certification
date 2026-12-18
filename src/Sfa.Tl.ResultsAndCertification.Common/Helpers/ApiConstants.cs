@@ -125,7 +125,9 @@
 
         public const string GetDataExportUri = "/api/DataExport/GetDataExport/{0}/{1}/{2}";
         public const string DownloadOverallResultsDataUri = "/api/DataExport/DownloadOverallResultsData/{0}/{1}";
+        public const string DownloadOverallResultsDataForStartYearUri = "/api/DataExport/DownloadOverallResultsData/{0}/{1}/{2}";
         public const string DownloadOverallResultSlipsDataUri = "/api/DataExport/DownloadOverallResultSlipsData/{0}/{1}";
+        public const string DownloadOverallResultSlipsDataForStartYearUri = "/api/DataExport/DownloadOverallResultSlipsData/{0}/{1}/{2}";
         public const string DownloadLearnerOverallResultSlipsDataUri = "/api/DataExport/DownloadLearnerOverallResultSlipsData/{0}/{1}/{2}";
         public const string DownloadRommExportUri = "/api/DataExport/DownloadRommExport/{0}/{1}";
 

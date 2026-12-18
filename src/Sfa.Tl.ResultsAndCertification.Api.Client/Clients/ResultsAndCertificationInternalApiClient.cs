@@ -454,9 +454,21 @@ namespace Sfa.Tl.ResultsAndCertification.Api.Client.Clients
             return await GetAsync<DataExportResponse>(requestUri);
         }
 
+        public async Task<DataExportResponse> DownloadOverallResultsDataAsync(long providerUkprn, string requestedBy, int startYear)
+        {
+            var requestUri = string.Format(ApiConstants.DownloadOverallResultsDataForStartYearUri, providerUkprn, requestedBy, startYear);
+            return await GetAsync<DataExportResponse>(requestUri);
+        }
+
         public async Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy)
         {
             var requestUri = string.Format(ApiConstants.DownloadOverallResultSlipsDataUri, providerUkprn, requestedBy);
+            return await GetAsync<DataExportResponse>(requestUri);
+        }
+
+        public async Task<DataExportResponse> DownloadOverallResultSlipsDataAsync(long providerUkprn, string requestedBy, int startYear)
+        {
+            var requestUri = string.Format(ApiConstants.DownloadOverallResultSlipsDataForStartYearUri, providerUkprn, requestedBy, startYear);
             return await GetAsync<DataExportResponse>(requestUri);
         }
 

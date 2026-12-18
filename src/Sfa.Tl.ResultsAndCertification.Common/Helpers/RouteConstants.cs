@@ -404,6 +404,8 @@
         #endregion
 
         #region Download Tlevel Results
+        public const string DownloadHistoricOverallResults = "DownloadHistoricOverallResults";
+        public const string DownloadOverallResultsFor = "DownloadOverallResultsFor";
         public const string DownloadOverallResultsPage = "DownloadOverallResultsPage";
         public const string DownloadOverallResultsFile = "DownloadOverallResultsFile";
         public const string DownloadOverallResultSlipsFile = "DownloadOverallResultSlipsFile";

@@ -8,6 +8,7 @@ using Sfa.Tl.ResultsAndCertification.Web.FileResult;
 using Sfa.Tl.ResultsAndCertification.Web.Loader.Interfaces;
 using Sfa.Tl.ResultsAndCertification.Web.ViewModel.DownloadResults;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 using DownloadOverallResultContent = Sfa.Tl.ResultsAndCertification.Web.Content.DownloadOverallResults.DownloadOverallResults;
@@ -32,10 +33,15 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Controllers
 
         [HttpGet]
         [Route("download-tlevel-results", Name = RouteConstants.DownloadOverallResultsPage)]
-        public IActionResult DownloadOverallResults()
+        public async Task<IActionResult> DownloadOverallResults()
         {
+            int? startYear = await _downloadOverallResultsLoader.GetCurrentStartYearAsync();
+            if (!startYear.HasValue)
+                return RedirectToRoute(RouteConstants.ProblemWithService);
+
             var viewModel = new DownloadOverallResultsViewModel
             {
+                StartYear = startYear.Value,
                 IsOverallResultsAvailable =
                     _configuration.OverallResultsAvailableDate == null ||
                     DateTime.Today >= _configuration.OverallResultsAvailableDate
@@ -45,10 +51,38 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Controllers
         }
 
         [HttpGet]
-        [Route("download-tlevel-results-file", Name = RouteConstants.DownloadOverallResultsFile)]
-        public async Task<IActionResult> DownloadOverallResultsFileAsync()
+        [Route("download-historic-tlevel-results", Name = RouteConstants.DownloadHistoricOverallResults)]
+        public async Task<IActionResult> DownloadHistoricOverallResultsAsync()
         {
-            var fileStream = await _downloadOverallResultsLoader.DownloadOverallResultsDataAsync(User.GetUkPrn(), User.GetUserEmail());
+            var startYears = await _downloadOverallResultsLoader.GetAvailableStartYearsAsync();
+            if (startYears == null)
+                return RedirectToRoute(RouteConstants.ProblemWithService);
+
+            return View(new DownloadHistoricOverallResultsViewModel { AvailableStartYearViewModels = startYears });
+        }
+
+        [HttpGet]
+        [Route("download-tlevel-results-for/{startYear:int}", Name = RouteConstants.DownloadOverallResultsFor)]
+        public async Task<IActionResult> DownloadOverallResultsForAsync(int startYear)
+        {
+            var startYears = await _downloadOverallResultsLoader.GetAvailableStartYearsAsync();
+            if (startYears == null)
+                return RedirectToRoute(RouteConstants.ProblemWithService);
+
+            if (!ModelState.IsValid || !startYears.Any(year => year.Year == startYear))
+                return RedirectToRoute(RouteConstants.PageNotFound);
+
+            return View(new DownloadOverallResultsForViewModel { StartYear = startYear });
+        }
+
+        [HttpGet]
+        [Route("download-tlevel-results-file/{startYear:int}", Name = RouteConstants.DownloadOverallResultsFile)]
+        public async Task<IActionResult> DownloadOverallResultsFileAsync(int startYear)
+        {
+            if (!await IsStartYearAvailableAsync(startYear))
+                return RedirectToRoute(RouteConstants.PageNotFound);
+
+            var fileStream = await _downloadOverallResultsLoader.DownloadOverallResultsDataAsync(User.GetUkPrn(), User.GetUserEmail(), startYear);
             if (fileStream == null)
             {
                 _logger.LogWarning(LogEvent.FileStreamNotFound, $"No FileStream found to download overall results. Method: DownloadOverallResultsDataAsync({User.GetUkPrn()}, {User.GetUserEmail()})");
@@ -60,10 +94,13 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Controllers
         }
 
         [HttpGet]
-        [Route("download-tlevel-result-slips-file", Name = RouteConstants.DownloadOverallResultSlipsFile)]
-        public async Task<IActionResult> DownloadOverallResultSlipsFileAsync()
+        [Route("download-tlevel-result-slips-file/{startYear:int}", Name = RouteConstants.DownloadOverallResultSlipsFile)]
+        public async Task<IActionResult> DownloadOverallResultSlipsFileAsync(int startYear)
         {
-            var fileStream = await _downloadOverallResultsLoader.DownloadOverallResultSlipsDataAsync(User.GetUkPrn(), User.GetUserEmail());
+            if (!await IsStartYearAvailableAsync(startYear))
+                return RedirectToRoute(RouteConstants.PageNotFound);
+
+            var fileStream = await _downloadOverallResultsLoader.DownloadOverallResultSlipsDataAsync(User.GetUkPrn(), User.GetUserEmail(), startYear);
             if (fileStream == null)
             {
                 _logger.LogWarning(LogEvent.FileStreamNotFound, $"No FileStream found to download overall results. Method: DownloadOverallResultSlipsDataAsync({User.GetUkPrn()}, {User.GetUserEmail()})");
@@ -72,6 +109,22 @@ namespace Sfa.Tl.ResultsAndCertification.Web.Controllers
 
             fileStream.Position = 0;
             return new PdfFileStreamResult(fileStream, DownloadOverallResultContent.Download_ResultSlips_Filename);
+        }
+
+        private async Task<bool> IsStartYearAvailableAsync(int startYear)
+        {
+            if (!ModelState.IsValid)
+                return false;
+
+            int? currentStartYear = await _downloadOverallResultsLoader.GetCurrentStartYearAsync();
+            if (!currentStartYear.HasValue)
+                return false;
+
+            if (startYear == currentStartYear)
+                return true;
+
+            var startYears = await _downloadOverallResultsLoader.GetAvailableStartYearsAsync(currentStartYear.Value);
+            return startYears != null && startYears.Any(year => year.Year == startYear);
         }
 
         [HttpGet]

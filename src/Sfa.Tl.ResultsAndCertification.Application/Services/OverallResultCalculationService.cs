@@ -326,25 +326,29 @@ namespace Sfa.Tl.ResultsAndCertification.Application.Services
         }
 
         public Task<IList<DownloadOverallResultsData>> DownloadOverallResultsDataAsync(long providerUkprn, DateTime now)
-            => DownloadOverallResultsAsync<DownloadOverallResultsData>(providerUkprn, now);
+            => DownloadCurrentOverallResultsAsync<DownloadOverallResultsData>(providerUkprn, now);
+
+        public Task<IList<DownloadOverallResultsData>> DownloadOverallResultsDataAsync(long providerUkprn, int startYear, DateTime now)
+            => DownloadOverallResultsAsync<DownloadOverallResultsData>(providerUkprn, startYear, now);
 
         public Task<IList<DownloadOverallResultSlipsData>> DownloadOverallResultSlipsDataAsync(long providerUkprn, DateTime now)
-            => DownloadOverallResultsAsync<DownloadOverallResultSlipsData>(providerUkprn, now);
+            => DownloadCurrentOverallResultsAsync<DownloadOverallResultSlipsData>(providerUkprn, now);
 
-        private async Task<IList<T>> DownloadOverallResultsAsync<T>(long providerUkprn, DateTime now)
+        public Task<IList<DownloadOverallResultSlipsData>> DownloadOverallResultSlipsDataAsync(long providerUkprn, int startYear, DateTime now)
+            => DownloadOverallResultsAsync<DownloadOverallResultSlipsData>(providerUkprn, startYear, now);
+
+        private async Task<IList<T>> DownloadCurrentOverallResultsAsync<T>(long providerUkprn, DateTime now)
         {
-            DateTime today = now.Date;
-
-            // 1. Get the the result calculation year from previous assessment.
-            AssessmentSeries previousAssessment = await GetResultCalculationAssessmentAsync(now);
-
-            int? resultCalculationYear = previousAssessment?.ResultCalculationYear;
-
-            if (!resultCalculationYear.HasValue)
+            AssessmentSeries assessment = await GetResultCalculationAssessmentAsync(now);
+            if (assessment?.ResultCalculationYear == null)
                 return new List<T>();
 
-            // 2. Get the overall results for learners from the result calculation year, but only if the publish date is today or later.
-            var overallResults = await _overallResultRepository.GetOverallResults(providerUkprn, resultCalculationYear.Value, today);
+            return await DownloadOverallResultsAsync<T>(providerUkprn, assessment.ResultCalculationYear.Value, now);
+        }
+
+        private async Task<IList<T>> DownloadOverallResultsAsync<T>(long providerUkprn, int startYear, DateTime now)
+        {
+            var overallResults = await _overallResultRepository.GetOverallResults(providerUkprn, startYear, now.Date);
             return _mapper.Map<IList<T>>(overallResults);
         }
 

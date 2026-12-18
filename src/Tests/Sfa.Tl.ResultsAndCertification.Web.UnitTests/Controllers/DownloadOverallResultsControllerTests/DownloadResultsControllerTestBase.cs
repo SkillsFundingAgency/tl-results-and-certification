@@ -33,6 +33,7 @@ namespace Sfa.Tl.ResultsAndCertification.Web.UnitTests.Controllers.DownloadOvera
         {
             ResultsAndCertificationConfiguration = new ResultsAndCertificationConfiguration { OverallResultsAvailableDate = CurrentDate };
             DownloadOverallResultsLoader = Substitute.For<IDownloadOverallResultsLoader>();
+            DownloadOverallResultsLoader.GetCurrentStartYearAsync().Returns((int?)2024);
             Logger = Substitute.For<ILogger<DownloadOverallResultsController>>();
             Controller = new DownloadOverallResultsController(ResultsAndCertificationConfiguration, DownloadOverallResultsLoader, Logger);
 
