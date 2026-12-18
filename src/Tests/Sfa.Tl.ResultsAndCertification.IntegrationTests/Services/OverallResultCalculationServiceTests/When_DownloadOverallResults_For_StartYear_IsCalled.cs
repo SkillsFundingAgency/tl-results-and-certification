@@ -1,5 +1,6 @@
 using AutoMapper;
 using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using Sfa.Tl.ResultsAndCertification.Application.Mappers;
 using Sfa.Tl.ResultsAndCertification.Common.Enum;
 using Sfa.Tl.ResultsAndCertification.Domain.Models;
@@ -89,7 +90,7 @@ namespace Sfa.Tl.ResultsAndCertification.IntegrationTests.Services.OverallResult
         [Fact]
         public void Then_Assessment_Response_Uses_Configured_Result_Calculation_Year()
         {
-            var mapper = new MapperConfiguration(c => c.AddProfile<AssessmentMapper>()).CreateMapper();
+            var mapper = new MapperConfiguration(c => c.AddProfile<AssessmentMapper>(), NullLoggerFactory.Instance).CreateMapper();
             var response = mapper.Map<AssessmentSeriesDetails>(new AssessmentSeries { Year = 2026, ResultCalculationYear = 2023 });
             response.ResultCalculationYear.Should().Be(2023);
         }
