@@ -172,7 +172,8 @@ namespace Sfa.Tl.ResultsAndCertification.Data.Repositories
                             .Include(p => p.IndustryPlacements)
                             .Include(p => p.OverallResults.Where(p => p.IsOptedin))
                             .OrderBy(p => p.AcademicYear)
-                            .ThenBy(p => p.TqRegistrationProfile.UniqueLearnerNumber);
+                            .ThenBy(p => p.TqRegistrationProfile.UniqueLearnerNumber)
+                            .AsNoTracking();
 
             IList<TqRegistrationPathway> results = await query.ToListAsync();
             return results;
