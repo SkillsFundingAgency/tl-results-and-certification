@@ -42,7 +42,10 @@ namespace Sfa.Tl.ResultsAndCertification.Tests.Common.Configuration
         {
             var dbContextOptions = new DbContextOptionsBuilder<ResultsAndCertificationDbContext>()
                 .UseSqlServer(ResultsAndCertificationConfiguration.IntTestSqlConnectionString, builder =>
-                    builder.EnableRetryOnFailure().UseNetTopologySuite()).Options;
+                    builder.EnableRetryOnFailure()
+                    .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
+                    .UseNetTopologySuite())
+                    .Options;
 
             return new ResultsAndCertificationDbContext(dbContextOptions);
         }

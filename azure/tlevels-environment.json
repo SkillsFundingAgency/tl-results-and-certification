@@ -529,6 +529,9 @@
           "functionAppName": {
             "value": "[variables('functionAppName')]"
           },
+          "netFrameworkVersion": {
+            "value": "v10.0"
+          },
           "appServicePlanName": {
             "value": "[parameters('sharedASPName')]"
           },
@@ -576,6 +579,10 @@
               {
                 "name": "FUNCTIONS_EXTENSION_VERSION",
                 "value": "~4"
+              },
+              {
+                "name": "FUNCTIONS_WORKER_RUNTIME",
+                "value": "dotnet-isolated"
               },
               {
                 "name": "LearnerVerificationAndLearningEventsTrigger",
